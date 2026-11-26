@@ -1,0 +1,17 @@
+# Data and anything derived from it (the page's own data.js and posts.js are the exception)
+*.csv
+*.xlsx
+*.jsonl
+*_run_log.json
+clean_log.txt
+checks_log.txt
+figures.json
+
+# Secrets
+.env
+*.key
+
+# System
+__pycache__/
+.venv/
+.DS_Store

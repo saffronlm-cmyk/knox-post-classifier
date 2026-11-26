@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Trump uses social media, and what still works in 2026 | Knox for the Atlantic Data Institute</title>
+<meta name="description" content="A data report on Donald Trump's posts on Twitter (2009 to 2021) and Truth Social (2022 to 2026), set against Congress and 2026 platform data.">
+<style>
+  :root {
+    --bg: #1c1c1f;
+    --card: #26262a;
+    --card-2: #2d2d32;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --line: #3a3a3f;
+    --twitter: #2a9fc0;
+    --truth: #e0703a;
+    --purple: #7b5cf0;
+    --rule: linear-gradient(90deg, #f0884a, #e8457c 50%, #7b5cf0);
+    --radius: 14px;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+
+  /* Top bar */
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(28,28,31,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--grid); }
+  .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
+  .brand { font-weight: 700; letter-spacing: .18em; font-size: 14px; text-transform: uppercase; }
+  .for { color: var(--muted); font-size: 13px; }
+  .nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav a { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .nav a:hover { color: var(--ink); border-color: var(--muted); }
+  @media (max-width: 820px) { .nav { display: none; } }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* Type */
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+  h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.01em; margin: 0 0 16px; font-weight: 700; max-width: 22ch; }
+  h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
+  h3 { font-size: 18px; line-height: 1.3; margin: 0 0 4px; font-weight: 600; }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 62ch; margin: 0 0 28px; }
+  p { margin: 0 0 12px; max-width: 70ch; }
+  .note { color: var(--muted); font-size: 13px; }
+  .draft-flag { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); background: var(--ink-2); padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+
+  /* Sections and cards */
+  section.block { margin: 56px 0 0; scroll-margin-top: 72px; }
+  .section-head { margin-bottom: 18px; }
+  .section-head p { color: var(--ink-2); }
+  .card { position: relative; background: var(--card); border-radius: var(--radius); padding: 26px 24px 20px; margin-bottom: 18px; overflow: visible; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: var(--radius) var(--radius) 0 0; background: var(--rule); }
+  .card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .card-head > div { flex: 1; min-width: 0; }
+  .finding { font-size: 19px; line-height: 1.35; font-weight: 600; margin: 0; max-width: 60ch; }
+  .source { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; max-width: none; }
+  .source a { color: var(--muted); }
+
+  .placeholder { background: transparent; border: 1.5px dashed var(--line); }
+  .placeholder::before { display: none; }
+  .placeholder .finding { color: var(--ink-2); }
+  .placeholder ul { color: var(--ink-2); margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
+  .pending-tag { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+
+  /* "What does this show?" explainer */
+  .qbtn { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink-2); font: 600 13px var(--sans); cursor: pointer; }
+  .qbtn:hover, .qbtn[aria-expanded="true"] { border-color: var(--purple); color: var(--ink); }
+  .explain { display: none; background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; font-size: 14.5px; color: var(--ink-2); }
+  .explain.open { display: block; }
+  .explain .kicker { color: #f0884a; font-size: 11px; }
+  .explain p { margin: 0 0 8px; max-width: none; }
+  .explain p:last-child { margin: 0; }
+
+  /* Stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .tile { position: relative; background: var(--card); border-radius: 12px; padding: 18px 18px 16px; }
+  .tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 12px 12px 0 0; background: var(--rule); }
+  .tile .value { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; margin: 4px 0 6px; }
+  .tile .label { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+  .tile .label b { color: var(--ink); font-weight: 600; }
+  .tiles.in-card .tile { background: var(--card-2); }
+  .tiles.in-card .tile::before { display: none; }
+
+  /* Hero findings */
+  .findings { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: f; display: grid; gap: 10px; }
+  .findings li { counter-increment: f; display: grid; grid-template-columns: 32px 1fr; gap: 10px; background: var(--card); border-radius: 10px; padding: 14px 16px; }
+  .findings li::before { content: counter(f); font-weight: 700; color: var(--muted); font-size: 15px; }
+  .findings li.pending { background: transparent; border: 1.5px dashed var(--line); color: var(--ink-2); }
+  .findings b { font-weight: 600; }
+
+  /* Legends */
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .key-line { width: 18px; height: 2px; border-radius: 2px; display: inline-block; }
+  .key-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  /* Chart boxes (height includes the axis band) */
+  .chart-box { position: relative; height: 380px; }
+  .chart-box.short { height: 300px; }
+  @media (max-width: 600px) { .chart-box { height: 320px; } .chart-box.short { height: 260px; } }
+
+  .events { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); }
+  .events b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--card-2); border: 1px solid var(--line); font-size: 11px; color: var(--ink); margin-right: 6px; }
+
+  details.data { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+  details.data summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  table.plain { border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+  table.plain th, table.plain td { padding: 4px 14px 4px 0; text-align: right; border-bottom: 1px solid var(--grid); }
+  table.plain th:first-child, table.plain td:first-child { text-align: left; }
+  table.plain th { color: var(--muted); font-weight: 500; }
+
+  /* Thin bar rows (Knox style) */
+  .bars { display: grid; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: end; cursor: default; }
+  .bar-row:focus { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+  .bar-name { font-size: 15px; }
+  .bar-name small { color: var(--ink-2); font-size: 12px; margin-left: 6px; }
+  .bar-val { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar-track { grid-column: 1 / -1; height: 4px; background: var(--card-2); border-radius: 0 4px 4px 0; position: relative; }
+  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+
+  /* Dot and whisker */
+  .dots { display: grid; gap: 4px; }
+  .dot-row { display: grid; grid-template-columns: minmax(130px, 210px) 1fr; align-items: center; gap: 12px; min-height: 44px; }
+  .dot-row .who { font-size: 14.5px; }
+  .dot-row .who small { display: block; color: var(--muted); font-size: 12px; }
+  .dot-track { position: relative; height: 32px; border-bottom: 1px solid var(--grid); }
+  .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); cursor: default; }
+  .dot::after { content: ""; position: absolute; inset: -8px; }
+  .dot:focus { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .whisker { position: absolute; top: 50%; height: 2px; margin-top: -1px; }
+  .whisker::before, .whisker::after { content: ""; position: absolute; top: -5px; width: 2px; height: 12px; background: inherit; }
+  .whisker::before { left: 0; } .whisker::after { right: 0; }
+  .dot-label { position: absolute; top: -2px; font-size: 13px; font-weight: 600; transform: translateX(10px); white-space: nowrap; color: var(--ink); }
+  .dot-axis { display: grid; grid-template-columns: minmax(130px, 210px) 1fr; gap: 12px; }
+  .dot-axis .ticks { position: relative; height: 20px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dot-axis .ticks span { position: absolute; transform: translateX(-50%); }
+  .dot-axis .cap { grid-column: 2; font-size: 12px; color: var(--muted); }
+
+  /* Two columns */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+
+  /* Pipeline */
+  .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 6px 0 16px; padding: 0; list-style: none; }
+  .pipeline li { flex: 1 1 160px; background: var(--card-2); border-radius: 10px; padding: 12px 14px; position: relative; }
+  .pipeline li .step { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .pipeline li h3 { font-size: 15.5px; margin: 2px 0 4px; }
+  .pipeline li p { font-size: 13.5px; color: var(--ink-2); margin: 0; }
+  .pipeline li code { font-size: 12.5px; color: var(--ink); }
+
+  .sources { columns: 2 320px; column-gap: 32px; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  .sources li { margin-bottom: 6px; break-inside: avoid; }
+
+  /* Pills (Knox Index tabs) */
+  .controls { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; width: 100%; }
+  .pills .pill { flex: 1 1 0; min-width: max-content; text-align: center; }
+  .controls .pills { margin: 0; }
+  .pill { font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .pill:hover { color: var(--ink); border-color: var(--muted); }
+  .pill[aria-pressed="true"] { color: var(--ink); background: #34314a; border-color: var(--purple); }
+  .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* Diverging bars: centre line = his typical post */
+  .dbars { display: grid; gap: 12px; }
+  .drow { display: grid; grid-template-columns: 24px 1fr auto; gap: 2px 10px; align-items: end; cursor: default; }
+  .drow:focus { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+  .drow .rk { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; align-self: center; grid-row: span 2; }
+  .drow .nm { font-size: 15px; }
+  .drow .nm small { display: block; color: var(--muted); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; margin-top: 1px; }
+  .drow .vl { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .drow .vl small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+  .dtrack { grid-column: 2 / -1; position: relative; height: 6px; background: var(--card-2); border-radius: 3px; }
+  .dtrack::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--muted); }
+  .dfill { position: absolute; top: 0; bottom: 0; }
+  .dfill.up { border-radius: 0 3px 3px 0; }
+  .dfill.down { border-radius: 3px 0 0 3px; }
+  .chip { display: inline-block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; font-weight: 500; }
+  .held { font-size: 14px; color: var(--ink-2); margin: 16px 0 0; padding: 10px 14px; background: var(--card-2); border-radius: 10px; max-width: none; }
+  .held:empty { display: none; }
+  .held b { color: var(--ink); }
+  .refused { font-size: 13.5px; color: var(--ink-2); margin: 14px 0 0; }
+  .seg-head { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 10px 0 -4px 34px; }
+
+  /* Post cards */
+  .post-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .post-pair { grid-template-columns: 1fr; } }
+  .post { background: var(--card-2); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .post .why { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  .post .meta { font-size: 12.5px; color: var(--muted); }
+  .post .txt { font-size: 15px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+  .post .stats { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+  .post .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .post .txt.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .post .txt.clamp.open { -webkit-line-clamp: unset; display: block; }
+  .tag { font-size: 11px; color: var(--ink-2); background: #34343a; border-radius: 999px; padding: 2px 8px; }
+
+  /* Lessons (Knox weekly-brief style) */
+  .lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .lesson { position: relative; background: var(--card); border-radius: 12px; padding: 20px 20px 18px; }
+  .lesson::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 12px 12px 0 0; background: var(--rule); }
+  .lesson .n { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .lesson .n i { width: 8px; height: 8px; border-radius: 50%; background: #f0884a; display: inline-block; }
+  .lesson h3 { font-size: 17px; margin: 8px 0 8px; }
+  .lesson .big { font-size: 30px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; margin: 4px 0 2px; }
+  .lesson .big-l { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+  .lesson p { font-size: 14.5px; color: var(--ink-2); margin: 0 0 10px; }
+  .lesson .now { font-size: 14px; color: var(--ink); background: var(--card-2); border-radius: 8px; padding: 9px 12px; margin: 0; }
+  .lesson .now b { color: #f0884a; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-right: 6px; }
+
+  /* Explorer */
+  .ex-filters { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px 16px; margin: 0 0 12px; }
+  @media (max-width: 760px) { .ex-filters { grid-template-columns: 1fr; } }
+  .ex-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .ex-filters .grow { flex: 1 1 220px; }
+  .ex-filters select, .ex-filters input { font: 14px var(--sans); color: var(--ink); background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+  .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .feed { grid-template-columns: 1fr; } }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .pager button { font: 600 12px var(--sans); color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .pager button:disabled { opacity: .35; cursor: default; }
+
+  /* In and out */
+  .inout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .inout { grid-template-columns: 1fr; } }
+  .inout > div { background: var(--card-2); border-radius: 10px; padding: 14px 16px; }
+  .inout h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; }
+  .inout ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  .inout li { margin-bottom: 6px; }
+  .inout li b { color: var(--ink); font-weight: 600; }
+
+  /* Shared tooltip for HTML charts */
+  #tip { position: fixed; z-index: 50; pointer-events: none; background: #111113; border: 1px solid var(--line); color: var(--ink); font-size: 13px; padding: 8px 10px; border-radius: 8px; max-width: 280px; opacity: 0; transition: opacity .08s; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+  #tip.on { opacity: 1; }
+  #tip b { font-weight: 600; }
+
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--grid); margin-top: 64px; padding-top: 20px; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Knox</span>
+    <span class="for">for the Atlantic Data Institute</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#megaphone">Megaphone</a>
+      <a href="#content">Content</a>
+      <a href="#coalition">Coalition</a>
+      <a href="#congress">Congress</a>
+      <a href="#now">2026</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 0. HERO -->
+<section class="hero" aria-labelledby="title">
+  <p class="kicker">Report · November 2026 · Prepared by Knox for the Atlantic Data Institute</p>
+  <h1 id="title">How Trump built the biggest megaphone in US politics, and what still works in 2026</h1>
+  <p class="lede">We analysed <span data-fill="totalOwn"></span> of Donald Trump's own posts on Twitter (2009 to 2021) and Truth Social (2022 to 2026), and set them beside Congress, his 2024 voters and where Americans are online now.</p>
+
+  <div class="tiles" id="hero-tiles"></div>
+
+  <ol class="findings" id="hero-findings"></ol>
+</section>
+
+<!-- 1. MEGAPHONE -->
+<section class="block" id="megaphone" aria-labelledby="h-megaphone">
+  <div class="section-head">
+    <p class="kicker">The megaphone · 2011 to 2026</p>
+    <h2 id="h-megaphone">How big is the megaphone?</h2>
+  </div>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Typical likes per post, by month</p>
+        <p class="finding" id="f-monthly"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-monthly" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-monthly">
+      <p class="kicker">What does this show?</p>
+      <p>Each point is the typical (median) number of likes on his own posts in one month: half his posts that month got more, half got fewer. Reposts of other accounts are left out. Months with fewer than 20 posts are not drawn, nor is one month in 2009.</p>
+      <p>The scale goes up in steps of ten, so a line rising one gridline means ten times as many likes. Twitter and Truth Social have different audiences and neither file has views, so compare the shape of each line, not the two platforms' levels.</p>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="key-line" style="background:var(--twitter)"></i>Twitter</span>
+      <span><i class="key-line" style="background:var(--truth)"></i>Truth Social</span>
+    </div>
+    <div class="chart-box"><canvas id="c-monthly" role="img" aria-label="Line chart of typical likes per post by month, Twitter 2011 to 2021 and Truth Social 2022 to 2026, on a log scale."></canvas></div>
+    <ol class="events" id="event-key"></ol>
+    <details class="data">
+      <summary>Show the numbers by year</summary>
+      <table class="plain" id="t-yearly"></table>
+    </details>
+    <p class="source">Source: the supplied Twitter file (56,571 rows) and Truth Social file (32,754 rows), cleaned as set out in the method note. Likes only; neither file has views or follower counts.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Side story · Fan quote-tweets, share of his own tweets</p>
+        <p class="finding" id="f-fan"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-fan" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-fan">
+      <p class="kicker">What does this show?</p>
+      <p>A fan quote-tweet is a post where he copied a supporter's tweet into his own, in the form <i>"@fan: their words</i>. The words are the fan's; the choice to share them is his. Each bar is the share of his own tweets that year written this way (retweets made with the button are not counted).</p>
+      <p>The habit runs from 2013 to 2016 and all but stops after 2016.</p>
+    </div>
+    <div class="chart-box short"><canvas id="c-fan" role="img" aria-label="Column chart of fan quote-tweets as a share of his own tweets per year, 2011 to 2020."></canvas></div>
+    <details class="data">
+      <summary>Show the numbers</summary>
+      <table class="plain" id="t-fan"></table>
+    </details>
+    <p class="source">Source: the supplied Twitter file. Fan quote-tweets found by their opening pattern ('"@name:').</p>
+  </article>
+</section>
+
+<!-- 2. CONTENT (needs tags) -->
+<section class="block" id="content" aria-labelledby="h-content">
+  <div class="section-head">
+    <p class="kicker">Content · What his base rewards</p>
+    <h2 id="h-content">What content wins with his base, and what flops?</h2>
+  </div>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Regular news readers on each platform who are Republican or lean Republican, %</p>
+        <p class="finding" id="f-base"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-base" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-base">
+      <p class="kicker">What does this show?</p>
+      <p>Likes come from anyone who sees a post, and neither file says who liked what. So we cannot measure his base directly.</p>
+      <p>Truth Social is the closest we can get. Its regular news readers are overwhelmingly Republican, and their profile matches his core voters. We therefore read Truth Social engagement as the best available signal of what his base rewards. That is an inference, not a measurement. Twitter's audience was broader.</p>
+      <p>Pew asked users of each site whether they regularly get news there; these are the party shares of those who said yes.</p>
+    </div>
+    <div class="bars" id="bars-base"></div>
+    <div class="tiles in-card" id="base-tiles" style="margin-top:22px"></div>
+    <p class="source">Source: <a href="https://www.pewresearch.org/journalism/2025/09/25/appendix-demographic-profiles-of-regular-social-media-news-consumers-in-the-united-states/">Pew Research Center, demographic profiles of regular social media news consumers</a> (survey of US adults, 18 to 24 August 2025).</p>
+  </article>
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">What lifts a post · likes against his typical post</p>
+        <p class="finding" id="f-lift"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-lift" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-lift">
+      <p class="kicker">What does this show?</p>
+      <p>Each post's likes are compared with his typical post that month (the median: half his posts did better, half worse) on the same platform, so the growth of his audience over the years does not distort the picture.</p>
+      <p>Each bar compares the typical post in a group with his typical post in the same period: +30% means it drew 30% more likes. Grey bars are within the range chance alone could produce, so we do not read them as a difference.</p>
+      <p>Groups with under 30 posts are left out; under 100 are marked small. Tap a bar for its post count and range.</p>
+    </div>
+    <div class="controls">
+      <div class="pills" id="p-lift-period" aria-label="Period"></div>
+      <div class="pills" id="p-lift-dim" aria-label="Measure"></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="key-dot" style="background:#7b5cf0"></i>More likes than his typical post</span>
+      <span><i class="key-dot" style="background:#e8457c"></i>Fewer likes</span>
+      <span><i class="key-dot" style="background:#898781"></i>No clear difference</span>
+    </div>
+    <div class="dbars" id="bars-lift"></div>
+    <p class="held" id="held-lift"></p>
+    <p class="source">Source: the supplied Twitter and Truth Social files, tagged by the Knox Post Classifier. 2015 to 2024 rests on a weighted random sample plus every post that names a group; the second term is every post.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Typical posts, not the extremes</p>
+        <p class="finding" id="f-examples"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-examples" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-examples">
+      <p class="kicker">What does this show?</p>
+      <p>Each card is the post that sits closest to the typical score of its group, so it shows what an ordinary post of that kind looks like, not a one-off viral hit. They follow the period chosen above.</p>
+    </div>
+    <div class="post-pair" id="examples"></div>
+  </article>
+</section>
+
+<!-- 3. COALITION -->
+<section class="block" id="coalition" aria-labelledby="h-coalition">
+  <div class="section-head">
+    <p class="kicker">The coalition · AP VoteCast 2024</p>
+    <h2 id="h-coalition">What does each part of his coalition care about?</h2>
+    <p>His 2024 vote rested on three groups: the core (white voters without a degree, older voters, rural voters), the 2024 gains (young men, Latino voters, Black men under 45), and the suburban middle.</p>
+  </div>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Share calling the issue "the single most important factor" in their vote, %</p>
+        <p class="finding" id="f-votecast"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-votecast" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-votecast">
+      <p class="kicker">What does this show?</p>
+      <p>AP VoteCast asked about each issue separately, so one voter could name several. Shares do not add to 100.</p>
+      <p>The top bar is Trump voters only. The others are <b>all</b> voters in each group, whichever candidate they chose; the Trump share of each group is shown beside its name. That is why democracy scores high for the groups: it weighed heavily with Harris voters too.</p>
+      <p>AP's young men are aged 18 to 44. AP publishes vote choice but no issue figures for Black men under 45 (Harris 65%, Trump 33%), so they have no row.</p>
+    </div>
+    <div class="pills" id="p-issue" aria-label="Issue"></div>
+    <div class="bars" id="bars-issue"></div>
+    <p class="source">Source: <a href="https://apnews.com/projects/election-results-2024/votecast/">AP VoteCast 2024</a>, from the data file behind AP's public explorer (final results, 8 Jan 2025; over 120,000 interviews). Group definitions follow <a href="https://www.pewresearch.org/politics/2025/06/26/behind-trumps-2024-victory-a-more-racially-and-ethnically-diverse-voter-coalition/">Pew's validated voter study</a>.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">...and what he says to them</p>
+        <p class="finding" id="f-groups"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-groups" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-groups">
+      <p class="kicker">What does this show?</p>
+      <p>A post counts for a group only when it names the group (for example "farmers", "Hispanic", "veterans"). Every such post was tagged, so the counts are exact.</p>
+      <p>Many group mentions sit inside endorsement posts ("will protect our Second Amendment, support our Veterans"), so scores leave endorsements out: they show how a direct appeal to the group did.</p>
+      <p>Likes come from everyone who saw a post, so a score describes posts about a group, not that group's own reaction.</p>
+    </div>
+    <div class="controls">
+      <div class="pills" id="p-groups-period" aria-label="Period"></div>
+      <div class="pills" id="p-groups-view" aria-label="View"></div>
+    </div>
+    <div id="groups-body"></div>
+    <div class="tiles in-card" id="groups-tiles" style="margin-top:18px"></div>
+    <p class="source">Source: the supplied Twitter and Truth Social files, tagged by the Knox Post Classifier. 2015 to 2024 rests on a weighted random sample plus every post that names a group; the second term is every post.</p>
+  </article>
+</section>
+
+<!-- 4. CONGRESS -->
+<section class="block" id="congress" aria-labelledby="h-congress">
+  <div class="section-head">
+    <p class="kicker">Against Congress · Jan 2019 to May 2020</p>
+    <h2 id="h-congress">How does he compare with Congress?</h2>
+    <p>Pew Research Center collected the tweets of 538 members of Congress from January 2019 to May 2020. Over the same months, the supplied file holds <span data-fill="trumpTweets"></span> of Trump's own tweets.</p>
+  </div>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Average likes per tweet</p>
+        <p class="finding" id="f-pertweet"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-pertweet" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-pertweet">
+      <p class="kicker">What does this show?</p>
+      <p>Pew gives each member's average likes per tweet. We take the middle member of each party (the median), so a handful of very large accounts do not pull the figure up, and compare Trump's average over the same months.</p>
+      <p>Ocasio-Cortez had the highest average of any member. Independents are left out.</p>
+    </div>
+    <div class="tiles in-card" id="pertweet-tiles"></div>
+    <p class="source">Sources: <a href="https://www.pewresearch.org/internet/dataset/Congress-on-social-media-2015-2020">Pew Research Center, 116th Congress social media files</a> (member statistics); the supplied Twitter file for Trump.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Average likes per tweet, party leaders · Jan 2019 to May 2020 · log scale</p>
+        <p class="finding" id="f-leaders"></p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-leaders" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-leaders">
+      <p class="kicker">What does this show?</p>
+      <p>Average likes per tweet for the four party leaders in Congress, set against Trump, the most-liked member and the typical member. The rank is out of all 535 Democratic and Republican members in Pew's file.</p>
+      <p>The scale is logarithmic: each step along the bar is ten times the last, so a very large and a very small account fit on one chart.</p>
+      <p>Pew's figures cover the accounts it linked to each member; for McCarthy that is only 158 tweets in the window. We use likes per tweet only, because Pew says follower counts for individual accounts may be approximate.</p>
+    </div>
+    <div class="bars" id="bars-leaders"></div>
+    <p class="source">Sources: <a href="https://www.pewresearch.org/internet/dataset/Congress-on-social-media-2015-2020">Pew Research Center, 116th Congress social media files</a>, members matched by ID through <a href="https://github.com/unitedstates/congress-legislators">unitedstates/congress-legislators</a>; the supplied Twitter file for Trump.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Likes per tweet for every 1,000 followers</p>
+        <p class="finding">Per follower, his tweets drew fewer likes than a typical member's, and Ocasio-Cortez drew roughly <span data-fill="aocMultiple"></span>× his rate</p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-perfollower" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-perfollower">
+      <p class="kicker">What does this show?</p>
+      <p>Average likes per tweet divided by followers, times 1,000. It asks how much of an account's audience responds, not how big the audience is.</p>
+      <p>Trump's line is a range, not a point: no sourced follower count falls inside Pew's window, so we use 57.3 million (early 2019) and 88.7 million (January 2021) as bounds. The dot marks the middle of that range.</p>
+      <p>Treat this as an estimate. Members' follower counts are their highest in January to May 2020, and small accounts tend to score high on this measure.</p>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p class="source">Sources: Pew member statistics (followers and likes); Trump follower bounds from <a href="https://www.foxbusiness.com/politics/ocasio-cortez-left-leaning-politicians-dominate-twitter-talk">Fox Business (early 2019)</a> and <a href="https://www.cnbc.com/2021/01/08/twitter-permanently-suspends-trumps-account.html">CNBC (8 Jan 2021)</a>.</p>
+  </article>
+</section>
+
+<!-- 5. 2026 -->
+<section class="block" id="now" aria-labelledby="h-now">
+  <div class="section-head">
+    <p class="kicker">What transfers · 2026</p>
+    <h2 id="h-now">What still works in 2026?</h2>
+    <p>The posts in this report were written for Twitter and Truth Social. The audience in 2026 is mostly elsewhere.</p>
+  </div>
+
+  <div class="cols">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <p class="kicker">US adults who use each platform, 2026, %</p>
+          <p class="finding" id="f-platforms"></p>
+        </div>
+        <button class="qbtn" aria-expanded="false" aria-controls="x-platforms" title="What does this show?">?</button>
+      </div>
+      <div class="explain" id="x-platforms">
+        <p class="kicker">What does this show?</p>
+        <p>The share of US adults who say they ever use each platform, from Pew's 2026 survey. Truth Social is shown in its own colour so it can be found quickly.</p>
+      </div>
+      <div class="bars" id="bars-platforms"></div>
+      <p class="source">Source: <a href="https://www.pewresearch.org/internet/fact-sheet/social-media/">Pew Research Center, social media fact sheet (2026)</a>.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <p class="kicker">Truth Social's audience and news on social media</p>
+          <p class="finding" id="f-truthusers"></p>
+        </div>
+        <button class="qbtn" aria-expanded="false" aria-controls="x-truthusers" title="What does this show?">?</button>
+      </div>
+      <div class="explain" id="x-truthusers">
+        <p class="kicker">What does this show?</p>
+        <p>Similarweb estimates daily users of Truth Social's mobile app from panel data; it is an estimate, not a count from the company. If fewer people open the app, his posts more likely reach people second hand, through screenshots, news coverage and other platforms. That is an inference we have not tested.</p>
+      </div>
+      <div class="tiles in-card" id="now-tiles"></div>
+      <p class="source">Sources: Similarweb, reported by <a href="https://www.thedailybeast.com/trumps-truth-social-hit-by-humiliating-exodus-of-daily-active-users/">the Daily Beast and the FT</a> and <a href="https://gvwire.com/2026/08/10/traffic-to-trumps-truth-social-falls-sharply-this-summer/?nocache=1">GV Wire and the NYT</a>; <a href="https://reutersinstitute.politics.ox.ac.uk/news/impartiality-and-personality-are-not-opposites-our-digital-news-report-us-launch-panel">Reuters Institute Digital News Report 2026</a>.</p>
+    </article>
+  </div>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">Case study · Gavin Newsom's press office, August 2025</p>
+        <p class="finding">A Democratic governor's office copied his posting style, which suggests the style can travel across party lines</p>
+      </div>
+    </div>
+    <p>In August 2025 the X account of California governor Gavin Newsom's press office began copying Trump's style: all capitals, nicknames and his sign-off. The office reported 250,000 new followers and more than 225 million impressions from early August. These are the office's own figures, not independent ones, but it is the clearest live test of whether the style works for someone else.</p>
+    <p class="source">Source: <a href="https://www.yahoo.com/news/articles/gavin-newsom-trolled-way-top-100500974.html">Yahoo News, How Gavin Newsom trolled his way to the top of social media</a>.</p>
+  </article>
+</section>
+
+<!-- 6. LESSONS (needs tags) -->
+<section class="block" id="lessons" aria-labelledby="h-lessons">
+  <div class="section-head">
+    <p class="kicker">Lessons · For other politicians</p>
+    <h2 id="h-lessons">What can other politicians learn?</h2>
+    <p>Five lessons from what worked for him, and what did not, each with what it means on today's platforms.</p>
+  </div>
+  <div class="lessons" id="lessons-grid"></div>
+  <p class="source">Figures are for his second term (20 January 2025 to 23 April 2026), every post tagged, unless a card says otherwise. Lines marked <b>In 2026</b> are our advice, drawn from the 2026 platform data above.</p>
+</section>
+
+<!-- 7. EXPLORER (needs tags) -->
+<section class="block" id="explore" aria-labelledby="h-explore">
+  <div class="section-head">
+    <p class="kicker">Explore · The posts</p>
+    <h2 id="h-explore">Explore the posts yourself</h2>
+  </div>
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker">All posts · <span id="ex-total"></span> tagged</p>
+        <p class="finding">Read the posts behind every chart, filtered by platform, topic and tone</p>
+      </div>
+      <button class="qbtn" aria-expanded="false" aria-controls="x-explore" title="What does this show?">?</button>
+    </div>
+    <div class="explain" id="x-explore">
+      <p class="kicker">What does this show?</p>
+      <p>Every post the Knox Post Classifier tagged: his Twitter posts from June 2015 to January 2021 (a weighted sample plus every post naming a group) and Truth Social to April 2026 (every post from his second term). Reposts and posts with no words are not here.</p>
+      <p>"× his typical post" compares a post's likes with his typical (median) post that month on the same platform.</p>
+    </div>
+    <div class="controls">
+      <div class="pills" id="ex-platform" aria-label="Platform"></div>
+      <div class="pills" id="ex-sort" aria-label="Sort"></div>
+    </div>
+    <div class="ex-filters">
+      <label>Topic <select id="ex-theme"></select></label>
+      <label>Tone <select id="ex-register"></select></label>
+      <label class="grow">Search <input id="ex-q" type="search" placeholder="A word in the post"></label>
+    </div>
+    <p class="note" id="ex-count" aria-live="polite"></p>
+    <div class="feed" id="ex-feed"></div>
+    <div class="pager"><button id="ex-prev" type="button">← Previous</button><span id="ex-page"></span><button id="ex-next" type="button">Next →</button></div>
+  </article>
+</section>
+
+<!-- 8. METHOD -->
+<section class="block" id="method" aria-labelledby="h-method">
+  <div class="section-head">
+    <p class="kicker">Method · In brief</p>
+    <h2 id="h-method">How we did it</h2>
+    <p>To read 12,929 posts consistently, we built a tool: the <b>Knox Post Classifier</b>. It tags what each post does against a fixed codebook, checks every answer in code, and was tested against hand labels before any result was used. The one-page method note gives the full account, including where AI was used and what was checked by hand.</p>
+  </div>
+  <article class="card">
+    <ol class="pipeline">
+      <li><span class="step">Step 1</span><h3>Clean</h3><p>Both files profiled, then cleaned by script. Reposts set aside; fan quote-tweets flagged; garbled text repaired. Every decision logged.</p></li>
+      <li><span class="step">Step 2</span><h3>Sample</h3><p>All 4,954 posts that name a group, plus 5,000 random posts from the rest: 9,954 in all.</p></li>
+      <li><span class="step">Step 3</span><h3>Hand labels</h3><p>200 posts labelled by hand to settle a fixed codebook, then 50 fresh posts as the honest test.</p></li>
+      <li><span class="step">Step 4</span><h3>Classify</h3><p>Claude Opus 5.5 tags each post: 9,954 through the API, and all 2,975 remaining second-term posts through Claude Code agents, tested blind on the same hand labels first. Code checks every answer: fixed tags only, and every quote must appear in the post.</p></li>
+      <li><span class="step">Step 5</span><h3>Agree</h3><p>Model tags compared with the hand labels, tag by tag, before any result is used.</p></li>
+    </ol>
+    <div class="tiles in-card">
+      <div class="tile"><div class="value">86%</div><div class="label">of theme tags matched the hand labels on the <b>50 fresh test posts</b></div></div>
+      <div class="tile"><div class="value">90%</div><div class="label">of target tags (who a post is about) matched on the same 50</div></div>
+      <div class="tile"><div class="value">3 models</div><div class="label">tested on the same 250 posts. Opus led on theme, target, stance and register, so it was chosen</div></div>
+    </div>
+    <p class="source">Full method: see the one-page method note sent with this report.</p>
+  </article>
+  <article class="card">
+    <p class="kicker">The tool · Knox Post Classifier</p>
+    <h3 class="finding">Four parts, each one checked</h3>
+    <ol class="pipeline">
+      <li><span class="step">Part 1</span><h3>Codebook</h3><p>One file defines every tag: theme, target, stance, register, call to action and the groups a post addresses. The prompt, the checks and the labelling sheet all read it.</p></li>
+      <li><span class="step">Part 2</span><h3>Classifier</h3><p>Claude tags each post in the codebook's fixed shape. A group tag needs a quote from the post containing one of that group's cue words; failed answers are retried once, never guessed.</p></li>
+      <li><span class="step">Part 3</span><h3>Test</h3><p>Three models tagged 250 posts we had labelled by hand. The strongest was chosen, and every disagreement was written out to check.</p></li>
+      <li><span class="step">Part 4</span><h3>Guarded analysis</h3><p>More than 2,400 automatic checks. Groups under 30 posts are refused, and every number on this page comes from one checked file.</p></li>
+    </ol>
+    <p>Swap the codebook and the same tool reads any politician's posts, with its checks and test included.</p>
+    <p class="source">Code: <a href="https://github.com/saffronlm-cmyk/knox-post-classifier">the Knox Post Classifier on GitHub</a> (scripts, codebook and README; no data files).</p>
+  </article>
+  <article class="card">
+    <p class="kicker">The data · what is in, what is out</p>
+    <div class="inout" id="inout"></div>
+  </article>
+  <article class="card">
+    <p class="kicker">Beyond this report</p>
+    <div class="inout">
+      <div><h3>Use the tool again</h3><ul>
+        <li><b>Any politician, party or parliament:</b> the same codebook, compared side by side.</li>
+        <li><b>A weekly brief</b> of the top narratives across many accounts.</li>
+        <li><b>Brand and campaign monitoring:</b> tone, target and call to action in a client's or a rival's posts.</li>
+        <li><b>What changes:</b> a new codebook and a fresh hand-label test. The classifier, its checks and the test itself stay the same.</li>
+      </ul></div>
+      <div><h3>With more time</h3><ul>
+        <li><b>May to November 2026,</b> which the supplied file does not cover.</li>
+        <li><b>Views and dated follower counts,</b> to compare reach, not just likes.</li>
+        <li><b>The platforms his posts travel to now:</b> TikTok, X, Instagram and YouTube.</li>
+        <li><b>Every post tagged</b>, and a second human labeller to test the tags.</li>
+        <li><b>A draft-post checker:</b> score a post against what has worked before it goes out.</li>
+      </ul></div>
+    </div>
+  </article>
+</section>
+
+<!-- SOURCES -->
+<section class="block" id="sources" aria-labelledby="h-sources">
+  <div class="section-head">
+    <p class="kicker">Sources</p>
+    <h2 id="h-sources">Sources</h2>
+  </div>
+  <ul class="sources">
+    <li>Supplied files: Trump's tweets (2009 to 2021) and Truth Social posts (2022 to 2026).</li>
+    <li><a href="https://www.pewresearch.org/internet/dataset/Congress-on-social-media-2015-2020">Pew Research Center: Congress on social media, 2015 to 2020 (dataset)</a></li>
+    <li><a href="https://www.pewresearch.org/internet/2020/07/16/methodology-185-2/">Pew: Congress Soars to New Heights on Social Media (methodology)</a></li>
+    <li><a href="https://www.pewresearch.org/journalism/2025/09/25/appendix-demographic-profiles-of-regular-social-media-news-consumers-in-the-united-states/">Pew: Demographic profiles of regular social media news consumers (2025)</a></li>
+    <li><a href="https://www.pewresearch.org/politics/2025/06/26/behind-trumps-2024-victory-a-more-racially-and-ethnically-diverse-voter-coalition/">Pew: Behind Trump's 2024 victory (validated voters)</a></li>
+    <li><a href="https://www.pewresearch.org/politics/2025/06/26/demographic-profiles-of-trump-and-harris-voters-in-2024/">Pew: Demographic profiles of Trump and Harris voters</a></li>
+    <li><a href="https://apnews.com/projects/election-results-2024/votecast/">AP VoteCast 2024 explorer</a> and the data file it loads</li>
+    <li><a href="https://www.news4jax.com/news/politics/2024/11/08/ap-votecast-how-donald-trump-built-a-winning-2024-coalition/">AP: How Trump built a winning coalition</a></li>
+    <li><a href="https://www.click2houston.com/news/politics/2024/11/30/young-men-swung-to-the-right-for-trump-after-a-campaign-dominated-by-masculine-appeals/">AP: Young men swung to the right for Trump</a></li>
+    <li><a href="https://circle.tufts.edu/2024-election">CIRCLE at Tufts: The Youth Vote in 2024</a></li>
+    <li><a href="https://www.kff.org/womens-health-policy/the-role-health-care-issues-played-in-the-2024-election-an-analysis-of-ap-votecast/">KFF: analysis of AP VoteCast</a></li>
+    <li><a href="https://www.pewresearch.org/internet/fact-sheet/social-media/">Pew: Social media fact sheet (2026)</a></li>
+    <li><a href="https://www.pewresearch.org/journalism/fact-sheet/social-media-and-news-fact-sheet/">Pew: Social media and news fact sheet</a></li>
+    <li><a href="https://reutersinstitute.politics.ox.ac.uk/news/impartiality-and-personality-are-not-opposites-our-digital-news-report-us-launch-panel">Reuters Institute: Digital News Report 2026, US launch</a></li>
+    <li><a href="https://www.thedailybeast.com/trumps-truth-social-hit-by-humiliating-exodus-of-daily-active-users/">Daily Beast and FT, via Similarweb: Truth Social daily users</a></li>
+    <li><a href="https://gvwire.com/2026/08/10/traffic-to-trumps-truth-social-falls-sharply-this-summer/?nocache=1">GV Wire and NYT, via Similarweb: Truth Social traffic, summer 2026</a></li>
+    <li><a href="https://www.yahoo.com/news/articles/gavin-newsom-trolled-way-top-100500974.html">Yahoo News: How Gavin Newsom trolled his way to the top of social media</a></li>
+    <li><a href="https://www.cnbc.com/2026/07/09/trump-says-he-is-more-popular-on-tiktok-than-taylor-swift.html">CNBC, 9 Jul 2026: Trump's TikTok followers</a></li>
+    <li><a href="https://www.cnbc.com/2021/01/08/twitter-permanently-suspends-trumps-account.html">CNBC, 8 Jan 2021: Twitter suspends Trump's account</a></li>
+    <li><a href="https://www.foxbusiness.com/politics/ocasio-cortez-left-leaning-politicians-dominate-twitter-talk">Fox Business, early 2019: Twitter follower counts</a></li>
+    <li><a href="https://techcrunch.com/2020/05/26/twitter-trump-labels-fact-checking-tweet">TechCrunch, 26 May 2020: Twitter's first fact-check label</a></li>
+    <li><a href="https://github.com/unitedstates/congress-legislators">unitedstates/congress-legislators</a> (matching Pew member IDs to names)</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Prepared by Knox for the Atlantic Data Institute, November 2026. Charts are interactive: hover or tab to any mark for its value, and open "Show the numbers" for the table behind a chart.</p>
+</footer>
+
+</main>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.REPORT_DATA;
+  var css = getComputedStyle(document.documentElement);
+  var C = {
+    ink: css.getPropertyValue("--ink").trim(), ink2: css.getPropertyValue("--ink-2").trim(),
+    muted: css.getPropertyValue("--muted").trim(), grid: css.getPropertyValue("--grid").trim(),
+    card: css.getPropertyValue("--card").trim(), twitter: css.getPropertyValue("--twitter").trim(),
+    truth: css.getPropertyValue("--truth").trim(), purple: css.getPropertyValue("--purple").trim()
+  };
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  // Number helpers: British style with thousands commas.
+  function fmt(n, dp) { return Number(n).toLocaleString("en-GB", { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
+  function compact(n) { return n >= 1000 ? fmt(n / 1000, n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : fmt(n); }
+  function fill(key, text) { document.querySelectorAll('[data-fill="' + key + '"]').forEach(function (el) { el.textContent = text; }); }
+  function yr(platform, year) { return D.yearly.find(function (r) { return r.platform === platform && r.year === year; }); }
+
+  // ---------- Derived figures (computed here from data.js, never typed in) ----------
+  var cmp = D.compare, p1k = cmp.per1k;
+  var totalOwn = D.yearly.reduce(function (s, r) { return s + r.n; }, 0);
+  var tw15 = yr("twitter", 2015), tw17 = yr("twitter", 2017);
+  var riseFold = tw17.median / tw15.median;                 // about 205
+  var xRep = cmp.trump_mean_likes / cmp.median_rep;         // about 863
+  var xDem = cmp.trump_mean_likes / cmp.median_dem;         // about 915
+  var xAoc = cmp.trump_mean_likes / cmp.aoc_mean_likes;     // about 1.83
+  var aocLo = p1k.aoc / p1k.trump_high, aocHi = p1k.aoc / p1k.trump_low; // about 4.3 to 6.7
+  var fanPeak = D.fan.reduce(function (a, b) { return b.share > a.share ? b : a; });
+  var fanTotal = D.fan.reduce(function (s, r) { return s + r.fan; }, 0);
+  var tdu = D.truthDailyUsers, tduDrop = (tdu.from - tdu.to) / tdu.from * 100;
+  var plat = Object.fromEntries(D.platforms2026);
+  var tsYears = D.yearly.filter(function (r) { return r.platform === "truth_social"; });
+  var tsMin = Math.min.apply(null, tsYears.map(function (r) { return r.median; }));
+  var tsMax = Math.max.apply(null, tsYears.map(function (r) { return r.median; }));
+  function roundTo(n, step) { return Math.round(n / step) * step; }
+
+  fill("totalOwn", fmt(totalOwn));
+  fill("trumpTweets", fmt(cmp.trump_tweets));
+  fill("aocMultiple", Math.round(aocLo) + " to " + Math.round(aocHi));
+
+  // ---------- Hero ----------
+  var heroTiles = [
+    { v: "About " + roundTo(riseFold, 50) + "×", l: "rise in his <b>typical likes per tweet</b>, from " + fmt(tw15.median) + " in 2015 to " + fmt(tw17.median) + " in 2017" },
+    { v: Math.round(fanPeak.share) + "%", l: "of his own tweets in <b>" + fanPeak.year + "</b> repeated a fan's words" },
+    { v: fmt(roundTo(xRep, 50)) + " to " + fmt(roundTo(xDem, 50)) + "×", l: "the likes per tweet of the <b>typical member of Congress</b>, 2019 to 2020" },
+    { v: plat["Truth Social"] + "%", l: "of US adults use <b>Truth Social</b> in 2026, against " + plat["YouTube"] + "% for YouTube" }
+  ];
+  document.getElementById("hero-tiles").innerHTML = heroTiles.map(function (t) {
+    return '<div class="tile"><div class="value">' + t.v + '</div><div class="label">' + t.l + "</div></div>";
+  }).join("");
+
+  var findings = [
+    "<b>His likes grew with his campaign.</b> His typical tweet drew " + fmt(tw15.median) + " likes in 2015 and " + fmt(tw17.median) + " in 2017. On Truth Social his typical post has drawn between " + fmt(roundTo(tsMin, 1000)) + " and " + fmt(roundTo(tsMax, 1000)) + " likes a year.",
+    "<b>Before the big audience, he amplified fans.</b> In " + fanPeak.year + ", " + Math.round(fanPeak.share) + "% of his own tweets quoted a supporter's words, " + fmt(fanTotal) + " such tweets from 2013 to 2016.",
+    "<b>Per tweet he dwarfed Congress; per follower he did not.</b> He drew about " + fmt(roundTo(xRep, 50)) + " to " + fmt(roundTo(xDem, 50)) + "× the likes of a typical member, but fewer likes per follower (an estimate).",
+    "<b>The 2026 audience is elsewhere.</b> " + plat["Truth Social"] + "% of US adults use Truth Social, and its mobile daily users fell " + Math.round(tduDrop) + "% in a year. YouTube reaches " + plat["YouTube"] + "%, TikTok " + plat["TikTok"] + "%."
+  ];
+  document.getElementById("hero-findings").innerHTML = findings.map(function (f) { return "<li><span>" + f + "</span></li>"; }).join("") +
+'';
+
+  // ---------- Shared tooltip for HTML marks ----------
+  window.KX = { fmt: fmt, compact: compact, C: C, findings: document.getElementById("hero-findings"), bind: function (el) { bindTips(el); } };
+  var tip = document.getElementById("tip");
+  function showTip(el) {
+    tip.innerHTML = el.getAttribute("data-tip");
+    var r = el.getBoundingClientRect();
+    tip.classList.add("on");
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    var y = r.top - th - 8; if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { tip.classList.remove("on"); }
+  function bindTips(root) {
+    root.querySelectorAll("[data-tip]").forEach(function (el) {
+      el.setAttribute("tabindex", "0");
+      el.addEventListener("mouseenter", function () { showTip(el); });
+      el.addEventListener("focus", function () { showTip(el); });
+      el.addEventListener("mouseleave", hideTip);
+      el.addEventListener("blur", hideTip);
+    });
+  }
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---------- "What does this show?" buttons ----------
+  document.querySelectorAll(".qbtn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("aria-controls"));
+      var open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      box.classList.toggle("open", open);
+    });
+  });
+
+  // ---------- Chart.js defaults ----------
+  Chart.defaults.font.family = css.getPropertyValue("--sans").trim();
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = C.muted;
+  var tooltipStyle = {
+    backgroundColor: "#111113", borderColor: "#3a3a3f", borderWidth: 1, titleColor: C.ink, bodyColor: C.ink2,
+    padding: 10, cornerRadius: 8, displayColors: true, boxWidth: 8, boxHeight: 8, usePointStyle: true
+  };
+
+  // ---------- 1. Monthly median likes, log scale ----------
+  function ymToX(ym) { var p = ym.split("-"); return +p[0] + (+p[1] - 0.5) / 12; }
+  function series(platform) {
+    return D.monthly.filter(function (r) { return r.platform === platform && r.ym >= "2011-01"; })
+      .map(function (r) { return { x: ymToX(r.ym), y: r.median, ym: r.ym, n: r.n }; });
+  }
+  var twS = series("twitter"), tsS = series("truth_social");
+  var events = [
+    { d: "2015-06-16", label: "16 Jun 2015: campaign launch" },
+    { d: "2017-01-20", label: "20 Jan 2017: first inauguration" },
+    { d: "2021-01-08", label: "8 Jan 2021: Twitter suspends his account" },
+    { d: "2022-02-21", label: "21 Feb 2022: Truth Social launches" },
+    { d: "2024-11-05", label: "5 Nov 2024: wins the election" },
+    { d: "2025-01-20", label: "20 Jan 2025: second inauguration" }
+  ].map(function (e) { var p = e.d.split("-"); e.x = +p[0] + (+p[1] - 1) / 12 + (+p[2] - 1) / 365; return e; });
+  document.getElementById("event-key").innerHTML = events.map(function (e, i) { return "<li><b>" + (i + 1) + "</b>" + e.label + "</li>"; }).join("");
+
+  var eventPlugin = {
+    id: "events",
+    afterDatasetsDraw: function (chart) {
+      var ctx = chart.ctx, x = chart.scales.x, a = chart.chartArea;
+      ctx.save();
+      events.forEach(function (e, i) {
+        var px = x.getPixelForValue(e.x);
+        ctx.strokeStyle = "#4a4a50"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(px, a.top + 12); ctx.lineTo(px, a.bottom); ctx.stroke();
+        // Events 5 and 6 sit close together: lift the 6th badge so they don't overlap.
+        var by = a.top + 2 + (i === 5 ? 18 : 0);
+        ctx.fillStyle = "#2d2d32"; ctx.strokeStyle = "#5a5a60";
+        ctx.beginPath(); ctx.arc(px, by + 7, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = C.ink; ctx.font = "600 10px " + Chart.defaults.font.family;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(i + 1), px, by + 7.5);
+      });
+      ctx.restore();
+    }
+  };
+  var endLabels = {
+    id: "endLabels",
+    afterDatasetsDraw: function (chart) {
+      var ctx = chart.ctx;
+      ctx.save(); ctx.font = "600 12px " + Chart.defaults.font.family; ctx.fillStyle = C.ink2; ctx.textBaseline = "middle";
+      chart.data.datasets.forEach(function (ds, i) {
+        var meta = chart.getDatasetMeta(i); if (meta.hidden) return;
+        // Label each line at a fixed month where it is clear of the event markers.
+        var i0 = ds.data.findIndex(function (d) { return d.ym === ds.labelAt; });
+        var pt = meta.data[i0 < 0 ? meta.data.length - 1 : i0];
+        ctx.textAlign = "center"; ctx.fillText(ds.label, pt.x, pt.y + ds.labelDy);
+      });
+      ctx.restore();
+    }
+  };
+  function lineDs(label, data, color, extra) {
+    return Object.assign({ label: label, data: data, borderColor: color, backgroundColor: color, borderWidth: 2,
+      pointRadius: 0, pointHoverRadius: 5, pointHoverBorderWidth: 2, pointHoverBorderColor: C.card,
+      tension: 0, borderJoinStyle: "round", borderCapStyle: "round" }, extra || {});
+  }
+  new Chart(document.getElementById("c-monthly"), {
+    type: "line",
+    data: { datasets: [lineDs("Twitter", twS, C.twitter, { labelAt: "2018-07", labelDy: 22 }), lineDs("Truth Social", tsS, C.truth, { labelAt: "2023-09", labelDy: -20 })] },
+    options: {
+      maintainAspectRatio: false, animation: false, parsing: false,
+      layout: { padding: { top: 6, right: 8 } },
+      interaction: { mode: "nearest", axis: "x", intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: Object.assign({}, tooltipStyle, { callbacks: {
+          title: function (items) { var r = items[0].raw; var p = r.ym.split("-"); return MONTHS[+p[1] - 1] + " " + p[0]; },
+          label: function (it) { return " " + it.dataset.label + ": " + fmt(it.raw.y) + " typical likes (" + fmt(it.raw.n) + " posts)"; }
+        } })
+      },
+      scales: {
+        x: { type: "linear", min: 2011, max: 2027, grid: { color: C.grid, drawTicks: false }, border: { color: C.grid },
+             ticks: { padding: 8, autoSkip: false, maxRotation: 0, callback: function (v) { return v < 2027 && (window.innerWidth > 600 || v % 3 === 2) ? String(v) : ""; } },
+             afterBuildTicks: function (ax) { var t = []; for (var y = 2011; y <= 2027; y++) t.push({ value: y }); ax.ticks = t; } },
+        y: { type: "logarithmic", min: 10, max: 300000, grid: { color: C.grid, drawTicks: false }, border: { display: false },
+             ticks: { padding: 8, autoSkip: false, callback: function (v) { return [10, 100, 1000, 10000, 100000].indexOf(v) > -1 ? compact(v) : ""; } },
+             afterBuildTicks: function (ax) { ax.ticks = [10, 100, 1000, 10000, 100000].map(function (v) { return { value: v }; }); } }
+      }
+    },
+    plugins: [eventPlugin, endLabels]
+  });
+  document.getElementById("f-monthly").textContent =
+    "His typical tweet went from " + fmt(tw15.median) + " likes in 2015 to " + fmt(tw17.median) + " in 2017, about " + roundTo(riseFold, 50) + "× more. On Truth Social his typical post has drawn " + fmt(roundTo(tsMin, 1000)) + " to " + fmt(roundTo(tsMax, 1000)) + " likes a year";
+  document.getElementById("t-yearly").innerHTML = "<tr><th>Year</th><th>Platform</th><th>Own posts</th><th>Typical (median) likes</th></tr>" +
+    D.yearly.slice().sort(function (a, b) { return a.year - b.year; }).map(function (r) {
+      return "<tr><td>" + r.year + "</td><td>" + (r.platform === "twitter" ? "Twitter" : "Truth Social") + "</td><td>" + fmt(r.n) + "</td><td>" + fmt(r.median, r.median % 1 ? 1 : 0) + "</td></tr>";
+    }).join("");
+
+  // ---------- 1b. Fan quote-tweets ----------
+  var fanLabels = {
+    id: "fanLabels",
+    afterDatasetsDraw: function (chart) {
+      var ctx = chart.ctx, meta = chart.getDatasetMeta(0);
+      ctx.save(); ctx.font = "600 12px " + Chart.defaults.font.family; ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      meta.data.forEach(function (bar, i) { var v = D.fan[i].share; if (v >= 10) ctx.fillText(fmt(v, 1) + "%", bar.x, bar.y - 4); });
+      ctx.restore();
+    }
+  };
+  new Chart(document.getElementById("c-fan"), {
+    type: "bar",
+    data: { labels: D.fan.map(function (r) { return String(r.year); }),
+            datasets: [{ label: "Fan quote-tweets", data: D.fan.map(function (r) { return r.share; }), backgroundColor: C.twitter,
+                         maxBarThickness: 24, borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "start" }] },
+    options: {
+      maintainAspectRatio: false, animation: false, layout: { padding: { top: 22 } },
+      plugins: { legend: { display: false },
+        tooltip: Object.assign({}, tooltipStyle, { displayColors: false, callbacks: {
+          label: function (it) { var r = D.fan[it.dataIndex]; return fmt(r.fan) + " of " + fmt(r.own) + " own tweets (" + fmt(r.share, 1) + "%)"; }
+        } }) },
+      scales: {
+        x: { grid: { display: false }, border: { color: C.grid }, ticks: { maxRotation: 0, autoSkip: false, callback: function (v, i) { return window.innerWidth > 600 || i % 2 === 0 ? this.getLabelForValue(v) : ""; } } },
+        y: { min: 0, max: 60, grid: { color: C.grid, drawTicks: false }, border: { display: false }, ticks: { stepSize: 20, padding: 8, callback: function (v) { return v + "%"; } } }
+      }
+    },
+    plugins: [fanLabels]
+  });
+  document.getElementById("f-fan").textContent = "In " + fanPeak.year + ", more than half his own tweets (" + fmt(fanPeak.share, 1) + "%) repeated a fan's words";
+  document.getElementById("t-fan").innerHTML = "<tr><th>Year</th><th>Own tweets</th><th>Fan quote-tweets</th><th>Share</th></tr>" +
+    D.fan.map(function (r) { return "<tr><td>" + r.year + "</td><td>" + fmt(r.own) + "</td><td>" + fmt(r.fan) + "</td><td>" + fmt(r.share, 1) + "%</td></tr>"; }).join("");
+
+  // ---------- 4. Per tweet tiles ----------
+  document.getElementById("f-pertweet").textContent =
+    "Per tweet, he drew about " + fmt(roundTo(xRep, 50)) + " to " + fmt(roundTo(xDem, 50)) + "× the likes of a typical member of Congress, and " + fmt(xAoc, 1) + "× Ocasio-Cortez, the highest";
+  document.getElementById("pertweet-tiles").innerHTML = [
+    { v: fmt(cmp.trump_mean_likes), l: "<b>Trump</b>, average likes per tweet (" + fmt(cmp.trump_tweets) + " own tweets)" },
+    { v: fmt(cmp.aoc_mean_likes), l: "<b>Ocasio-Cortez</b>, the highest member. Trump drew " + fmt(xAoc, 2) + "× as many" },
+    { v: fmt(cmp.median_rep, cmp.median_rep % 1 ? 1 : 0), l: "<b>Typical Republican member</b>. Trump drew " + fmt(xRep) + "× as many" },
+    { v: fmt(cmp.median_dem, cmp.median_dem % 1 ? 1 : 0), l: "<b>Typical Democratic member</b>. Trump drew " + fmt(xDem) + "× as many" }
+  ].map(function (t) { return '<div class="tile"><div class="value">' + t.v + '</div><div class="label">' + t.l + "</div></div>"; }).join("");
+
+  // ---------- 4b. Per follower dot and whisker ----------
+  var MAX = 7;
+  function pct(v) { return (v / MAX * 100).toFixed(2) + "%"; }
+  var rows = [
+    { who: "Ocasio-Cortez", sub: "most likes per tweet in Congress", v: p1k.aoc },
+    { who: "Typical Republican", sub: "member of Congress", v: p1k.median_rep },
+    { who: "Typical Democrat", sub: "member of Congress", v: p1k.median_dem },
+    { who: "Trump", sub: "range from follower bounds", lo: p1k.trump_low, hi: p1k.trump_high }
+  ];
+  document.getElementById("dots").innerHTML = rows.map(function (r) {
+    var inner;
+    if (r.lo !== undefined) {
+      var mid = (r.lo + r.hi) / 2;
+      var t = "<b>Trump</b><br>" + fmt(r.lo, 2) + " to " + fmt(r.hi, 2) + " likes per 1,000 followers<br>(57.3m to 88.7m followers)";
+      inner = '<span class="whisker" style="left:' + pct(r.lo) + ";width:calc(" + pct(r.hi) + " - " + pct(r.lo) + ");background:" + C.twitter + '"></span>' +
+              '<span class="dot" style="left:' + pct(mid) + ";background:" + C.twitter + '" data-tip="' + t + '"></span>' +
+              '<span class="dot-label" style="left:' + pct(r.hi) + '">' + fmt(r.lo, 2) + " to " + fmt(r.hi, 2) + "</span>";
+    } else {
+      inner = '<span class="dot" style="left:' + pct(r.v) + ";background:" + C.muted + '" data-tip="<b>' + r.who + "</b><br>" + fmt(r.v, 2) + ' likes per 1,000 followers"></span>' +
+              '<span class="dot-label" style="left:' + pct(r.v) + '">' + fmt(r.v, 2) + "</span>";
+    }
+    return '<div class="dot-row"><div class="who">' + r.who + "<small>" + r.sub + '</small></div><div class="dot-track">' + inner + "</div></div>";
+  }).join("") +
+    '<div class="dot-axis"><div></div><div class="ticks">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (t) { return '<span style="left:' + pct(t) + '">' + t + "</span>"; }).join("") +
+    '</div><div class="cap">Likes per tweet for every 1,000 followers</div></div>';
+  bindTips(document.getElementById("dots"));
+
+  // ---------- 4c. Party leaders, log-scaled bars ----------
+  var LOGMAX = 5; // 100,000
+  function logw(v) { return (Math.max(0, Math.log10(v)) / LOGMAX * 100).toFixed(2) + "%"; }
+  var ld = cmp.leaders;
+  var lrows = [{ who: "Trump", sub: "President", v: cmp.trump_mean_likes, col: C.twitter }]
+    .concat([{ who: "Ocasio-Cortez", sub: "first-term representative · #" + cmp.aoc_rank + " of " + cmp.members, v: cmp.aoc_mean_likes, col: C.muted }])
+    .concat(ld.map(function (l) { return { who: l.name, sub: l.role + " · #" + l.rank + " of " + cmp.members, v: l.likes, col: C.muted, x: l.trump_multiple }; }))
+    .concat([{ who: "Typical Republican", sub: "member of Congress", v: cmp.median_rep, col: C.muted },
+             { who: "Typical Democrat", sub: "member of Congress", v: cmp.median_dem, col: C.muted }]);
+  document.getElementById("bars-leaders").innerHTML = lrows.map(function (r) {
+    var tipx = r.x ? "<br>Trump drew " + fmt(r.x, 1) + "× as many" : "";
+    return '<div class="bar-row" data-tip="<b>' + r.who + "</b><br>" + fmt(r.v, r.v % 1 ? 1 : 0) + " average likes per tweet" + tipx + '"><span class="bar-name">' + r.who +
+      ' <small>' + r.sub + '</small></span><span class="bar-val">' + fmt(r.v, r.v % 1 ? 1 : 0) + '</span><span class="bar-track"><span class="bar-fill" style="width:' + logw(r.v) + ";background:" + r.col + '"></span></span></div>';
+  }).join("");
+  bindTips(document.getElementById("bars-leaders"));
+  var pel = ld[0], mcc = ld[3];
+  document.getElementById("f-leaders").textContent =
+    "Seniority did not bring reach. Trump drew " + fmt(pel.trump_multiple, 0) + "× Pelosi's likes per tweet and " + fmt(mcc.trump_multiple, 0) +
+    "× McConnell's, who ranked " + mcc.rank + "th of " + cmp.members + " members. The most-liked member was in her first term";
+
+  // ---------- 2a. Who is his base here ----------
+  var ta = D.truthAudience;
+  document.getElementById("bars-base").innerHTML = ta.rep_by_platform.map(function (p) {
+    var col = p[0] === "Truth Social" ? C.truth : C.purple;
+    return '<div class="bar-row" data-tip="<b>' + p[0] + "</b><br>" + p[1] + '% of its regular news readers are Republican or lean Republican"><span class="bar-name">' + p[0] +
+      '</span><span class="bar-val">' + p[1] + '%</span><span class="bar-track"><span class="bar-fill" style="width:' + p[1] + "%;background:" + col + '"></span></span></div>';
+  }).join("");
+  bindTips(document.getElementById("bars-base"));
+  document.getElementById("f-base").textContent =
+    ta.rep_by_platform[0][1] + "% of Truth Social's regular news readers are Republican, against " + ta.rep_by_platform[1][1] +
+    "% on X, so its engagement is the closest signal we have of what his base rewards";
+  var tp = ta.truth_profile;
+  document.getElementById("base-tiles").innerHTML = [
+    { v: tp.white + "%", l: "of Truth Social's regular news readers are <b>White</b>" },
+    { v: tp.hs_or_less + "%", l: "have <b>a high-school education or less</b>" },
+    { v: tp.age_50_plus + "%", l: "are <b>aged 50 or over</b>" }
+  ].map(function (t) { return '<div class="tile"><div class="value">' + t.v + '</div><div class="label">' + t.l + "</div></div>"; }).join("");
+
+  // ---------- 5. Platforms 2026 ----------
+  var maxP = D.platforms2026[0][1];
+  document.getElementById("bars-platforms").innerHTML = D.platforms2026.map(function (p) {
+    var col = p[0] === "Truth Social" ? C.truth : C.purple;
+    return '<div class="bar-row" data-tip="<b>' + p[0] + "</b><br>" + p[1] + '% of US adults use it"><span class="bar-name">' + p[0] +
+      '</span><span class="bar-val">' + p[1] + '%</span><span class="bar-track"><span class="bar-fill" style="width:' + (p[1] / 100 * 100) + "%;background:" + col + '"></span></span></div>';
+  }).join("");
+  bindTips(document.getElementById("bars-platforms"));
+  document.getElementById("f-platforms").textContent =
+    "YouTube reaches " + plat["YouTube"] + "% of US adults; Truth Social, where he posts, reaches " + plat["Truth Social"] + "%";
+  document.getElementById("f-truthusers").textContent =
+    "Truth Social's mobile daily users fell by " + Math.round(tduDrop) + "% in a year, while most US adults now get news on social media";
+  document.getElementById("now-tiles").innerHTML = [
+    { v: compact(tdu.to), l: "Truth Social mobile daily users, " + tdu.toLabel + ", down from <b>" + compact(tdu.from) + "</b> in " + tdu.fromLabel + " (Similarweb estimate)" },
+    { v: D.socialNews2026 + "%", l: "of US adults use <b>social media for news</b> (Reuters Institute, 2026)" }
+  ].map(function (t) { return '<div class="tile"><div class="value">' + t.v + '</div><div class="label">' + t.l + "</div></div>"; }).join("");
+})();
+</script>
+<script src="tags.js"></script>
+<script src="posts.js" defer></script>
+</body>
+</html>

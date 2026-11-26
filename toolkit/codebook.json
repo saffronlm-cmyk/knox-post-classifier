@@ -1,0 +1,228 @@
+{
+  "_about": "The tag definitions. The classifier prompt, the validator and the labelling sheet all read this one file, so a change here changes all three. Edit definitions here, never in the code.",
+  "theme": {
+    "multi": false,
+    "secondary": true,
+    "values": {
+      "economy_jobs": "Trade, tariffs, prices, taxes, stock market, jobs numbers.",
+      "immigration_border": "The wall, deportation, asylum, 'illegal' immigration.",
+      "crime_law_order": "Police, cities, National Guard, violent crime.",
+      "elections_campaigning": "Polls, rallies, fraud claims, primaries, endorsements he receives.",
+      "endorsement": "He endorses a candidate, or announces or repeats an endorsement he gives.",
+      "legal_investigations": "His own cases, impeachment, Mueller, FBI, prosecutors.",
+      "foreign_military": "Wars, foreign leaders, troops, veterans.",
+      "media": "Coverage, outlets, 'fake news', ratings.",
+      "culture_faith": "Religion, patriotism, gender and identity issues, sport and anthem rows.",
+      "health": "COVID, healthcare, drugs.",
+      "energy_environment": "Oil, gas, climate.",
+      "personal_brand": "Business, The Apprentice, family, thanks and congratulations, golf.",
+      "governing_appointments": "Nominations and appointments, executive actions that fit no policy theme, disaster response and aid.",
+      "other_unclear": "None of the above, or cannot tell."
+    },
+    "rules": [
+      "The theme is what the post is about, not its sign-off. Slogans ('MAKE AMERICA GREAT AGAIN', 'MAGA', 'America First') never set the theme, unless the slogan is the whole post.",
+      "Endorsements he gives are 'endorsement'. Use theme_2 for the policy the endorsement stresses most, or leave it null. Endorsements he receives are 'elections_campaigning'.",
+      "'media' is for posts about the coverage, outlets or ratings themselves. When an outlet is only quoted or linked to make a point about something else, tag that topic.",
+      "'legal_investigations' is his own cases and those of people around him. 'crime_law_order' is crime and policing in general.",
+      "A quote post of a fan: 'elections_campaigning' if the fan talks about him running or voting, otherwise 'personal_brand'.",
+      "A post with no subject (a bare thanks, a link only, a fragment) is 'other_unclear'."
+    ]
+  },
+  "target_type": {
+    "multi": false,
+    "values": {
+      "democrat": "A Democratic politician or the party.",
+      "republican": "A Republican politician or the party.",
+      "media": "A media outlet or journalist.",
+      "justice_system": "FBI, DOJ, judges, prosecutors.",
+      "foreign": "A foreign leader or country.",
+      "institution": "An institution or 'establishment': the Fed, Congress as a body, Big Tech, universities.",
+      "celebrity_business": "A celebrity or business figure.",
+      "supporters_people": "His supporters or 'the American people'.",
+      "none": "No target."
+    },
+    "rules": [
+      "The target is who the post judges, not the post's own subject. Self-praise with no one else judged has target 'none'; the register (boast, rallying) carries it.",
+      "'supporters_people' is for posts that thank, praise or address his supporters, voters or 'the American people'.",
+      "Use the date to name an unnamed target only when it is unambiguous."
+    ]
+  },
+  "stance": {
+    "multi": false,
+    "values": {
+      "attack": "Criticises, insults or threatens the target.",
+      "praise": "Praises, thanks or backs the target.",
+      "neutral": "Mentions the target without judging.",
+      "mixed": "Both praise and attack.",
+      "na": "No target."
+    }
+  },
+  "register": {
+    "multi": false,
+    "secondary": true,
+    "values": {
+      "combative": "Attacks, insults, nicknames, threats.",
+      "boast": "Self-praise, records, crowds, ratings, polls.",
+      "grievance": "Unfairness, persecution, 'witch hunt', 'rigged'.",
+      "rallying": "Patriotic, uplifting, 'we' and 'our country'.",
+      "warmth": "Thanks, congratulations, condolences, praise of others, celebration.",
+      "informational": "Announcements, policy, schedules.",
+      "humour": "Humour or mockery that is not mainly an attack.",
+      "unclear": "Cannot tell."
+    },
+    "rule": "Tag what the post does, not the words it uses. 'Thank you' is a cue, never a rule: a sarcastic thanks is combative or humour, not warmth."
+  },
+  "sarcasm": {
+    "multi": false,
+    "values": {
+      "yes": "The literal words mean the opposite of what is meant.",
+      "no": "Not sarcastic.",
+      "unclear": "Cannot tell."
+    },
+    "evidence_required": true
+  },
+  "call_to_action": {
+    "multi": false,
+    "values": {
+      "none": "No call to action.",
+      "vote_register": "Vote or register to vote.",
+      "watch": "Watch or tune in.",
+      "attend": "Attend a rally or event.",
+      "donate_buy": "Donate or buy.",
+      "share_follow": "Share or follow.",
+      "contact_act": "Contact someone or take another action, e.g. 'call your senator'."
+    }
+  },
+  "groups_addressed": {
+    "multi": true,
+    "evidence_required": true,
+    "identity_groups": {
+      "_rule": "Never implied. Tag only when the post names the group in one of these words.",
+      "faith": [
+        "christian",
+        "christians",
+        "evangelical",
+        "evangelicals",
+        "catholic",
+        "catholics",
+        "jewish",
+        "people of faith",
+        "religious liberty"
+      ],
+      "hispanic_latino": [
+        "hispanic",
+        "hispanics",
+        "latino",
+        "latinos",
+        "latina",
+        "latinas",
+        "latinx"
+      ],
+      "black_americans": [
+        "black americans",
+        "african american",
+        "african americans",
+        "black community",
+        "black voters"
+      ],
+      "women": [
+        "women",
+        "moms",
+        "mothers",
+        "suburban women",
+        "housewives"
+      ],
+      "young_people": [
+        "young people",
+        "youth",
+        "students",
+        "young americans",
+        "gen z",
+        "millennials",
+        "youthvote",
+        "first time voter",
+        "first time voters"
+      ],
+      "seniors": [
+        "seniors",
+        "senior citizens",
+        "elderly",
+        "retirees"
+      ]
+    },
+    "role_groups": {
+      "_rule": "May be implied, but only from these cue words. Nothing outside the list counts.",
+      "workers": [
+        "worker",
+        "workers",
+        "miners",
+        "miner",
+        "coal",
+        "steel",
+        "factory",
+        "factories",
+        "autoworkers",
+        "manufacturing jobs",
+        "blue collar",
+        "unions",
+        "union workers",
+        "manufacturing"
+      ],
+      "farmers": [
+        "farmer",
+        "farmers",
+        "farm",
+        "farms",
+        "ranch",
+        "ranchers",
+        "crops",
+        "agriculture"
+      ],
+      "police": [
+        "police",
+        "law enforcement",
+        "men and women in blue",
+        "cops",
+        "ice agents",
+        "border patrol",
+        "police officers",
+        "ice officers",
+        "ice"
+      ],
+      "military_veterans": [
+        "military",
+        "troops",
+        "soldiers",
+        "veterans",
+        "vets",
+        "warriors",
+        "service members",
+        "our great soldiers"
+      ],
+      "gun_owners": [
+        "second amendment",
+        "2nd amendment",
+        "gun owners",
+        "nra",
+        "right to bear arms"
+      ]
+    },
+    "rules": [
+      "Tag a group only when the post speaks to or about that group: praise, a promise, support or an appeal.",
+      "Do not tag a group when the cue word names an agency, tool or deployment the post is criticising or describing (e.g. 'weaponization of law enforcement', '10,000 troops to D.C.').",
+      "Cue words count only as spelt in the lists below; hashtags count (e.g. '#youthvote')."
+    ]
+  },
+  "repost_source": {
+    "multi": false,
+    "reposts_only": true,
+    "values": {
+      "campaign_white_house": "His campaign, the White House or administration accounts.",
+      "trump_family": "A Trump family member.",
+      "allied_politician": "An allied politician.",
+      "allied_media": "Allied media, e.g. RSBN, Breitbart.",
+      "supporter_influencer": "A supporter or influencer account.",
+      "other": "Anyone else, or cannot tell."
+    }
+  }
+}
